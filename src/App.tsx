@@ -55,8 +55,12 @@ function ProtectedStudentRoute({ children }: { children: React.ReactNode }) {
 
 function AnimatedRoutes() {
   const location = useLocation();
-  // Group all /admin/* sub-routes under one key so the Admin sidebar stays steady
-  const routeKey = location.pathname.startsWith('/admin') ? '/admin' : location.pathname;
+  // Group /admin/* and /login <-> /daftar so sidebar and auth tabs switch instantaneously without flickering
+  const routeKey = location.pathname.startsWith('/admin')
+    ? '/admin'
+    : location.pathname === '/login' || location.pathname === '/daftar'
+    ? '/auth'
+    : location.pathname;
 
   return (
     <AnimatePresence mode="wait">
