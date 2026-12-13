@@ -49,9 +49,9 @@ export function AuthLogin() {
 
   return (
     <div className="min-h-screen bg-[#f5f7fb] flex items-center justify-center p-4 sm:p-6 lg:p-10">
-      <div className="w-full max-w-[1040px] bg-white rounded-[2rem] edua-card-shadow border border-slate-200/70 overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+      <div className="w-full max-w-[1040px] lg:h-[670px] bg-white rounded-[2rem] edua-card-shadow border border-slate-200/70 overflow-hidden grid grid-cols-1 lg:grid-cols-12">
         {/* Left Visual Photo Panel */}
-        <div className="hidden lg:flex lg:col-span-6 relative min-h-[600px] overflow-hidden flex-col justify-between p-9 text-white">
+        <div className="hidden lg:flex lg:col-span-5 relative h-full overflow-hidden flex-col justify-between p-9 text-white">
           <img
             src={hero.gambarHeroUrl || '/images/hero-bimbel.jpg'}
             alt="Belajar bersama tutor EduA Indonesia"
@@ -108,10 +108,10 @@ export function AuthLogin() {
         </div>
 
         {/* Right Clean Form Panel */}
-        <div className="lg:col-span-6 p-7 sm:p-11 flex flex-col justify-between">
+        <div className="lg:col-span-7 p-7 sm:p-10 flex flex-col justify-between overflow-y-auto">
           <div>
             {/* Top Bar */}
-            <div className="flex items-center justify-between mb-8">
+            <div className="flex items-center justify-between mb-6">
               <Link
                 to="/"
                 className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-slate-900 transition-colors"
@@ -125,7 +125,7 @@ export function AuthLogin() {
             </div>
 
             {/* Segmented Mode Switch */}
-            <div className="grid grid-cols-2 p-1 rounded-full bg-slate-100 border border-slate-200/70 mb-7">
+            <div className="grid grid-cols-2 p-1 rounded-full bg-slate-100 border border-slate-200/70 mb-6">
               <div
                 className="py-2 rounded-full text-xs font-bold text-center text-white shadow-xs"
                 style={{ backgroundColor: tema.primaryDark }}

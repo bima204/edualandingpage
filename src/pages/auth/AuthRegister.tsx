@@ -55,9 +55,9 @@ export function AuthRegister() {
 
   return (
     <div className="min-h-screen bg-[#f5f7fb] flex items-center justify-center p-4 sm:p-6 lg:p-10">
-      <div className="w-full max-w-[1060px] bg-white rounded-[2rem] edua-card-shadow border border-slate-200/70 overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+      <div className="w-full max-w-[1040px] lg:h-[670px] bg-white rounded-[2rem] edua-card-shadow border border-slate-200/70 overflow-hidden grid grid-cols-1 lg:grid-cols-12">
         {/* Left Visual Photo Panel */}
-        <div className="hidden lg:flex lg:col-span-5 relative min-h-[640px] overflow-hidden flex-col justify-between p-9 text-white">
+        <div className="hidden lg:flex lg:col-span-5 relative h-full overflow-hidden flex-col justify-between p-9 text-white">
           <img
             src="/images/program-sma-utbk.jpg"
             alt="Program bimbingan belajar EduA Indonesia"
@@ -108,7 +108,7 @@ export function AuthRegister() {
         </div>
 
         {/* Right Clean Form Panel */}
-        <div className="lg:col-span-7 p-7 sm:p-10 flex flex-col justify-between">
+        <div className="lg:col-span-7 p-7 sm:p-10 flex flex-col justify-between overflow-y-auto">
           <div>
             <div className="flex items-center justify-between mb-6">
               <Link
