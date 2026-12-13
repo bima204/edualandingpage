@@ -1,5 +1,6 @@
 import React from 'react';
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
+import { AnimatePresence, motion } from 'framer-motion';
 import { SiteProvider } from '@/services/siteContext';
 import { TOKEN_KEY, getStoredUser } from '@/services/api';
 
@@ -20,6 +21,20 @@ import AdminContact from '@/pages/admin/AdminContact';
 import AdminMessages from '@/pages/admin/AdminMessages';
 import AdminAccount from '@/pages/admin/AdminAccount';
 
+function PageTransition({ children }: { children: React.ReactNode }) {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: -8 }}
+      transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
+      className="min-h-screen"
+    >
+      {children}
+    </motion.div>
+  );
+}
+
 function ProtectedAdminRoute({ children }: { children: React.ReactNode }) {
   const token = localStorage.getItem(TOKEN_KEY);
   const user = getStoredUser();
@@ -38,49 +53,86 @@ function ProtectedStudentRoute({ children }: { children: React.ReactNode }) {
   return <>{children}</>;
 }
 
+function AnimatedRoutes() {
+  const location = useLocation();
+  // Group all /admin/* sub-routes under one key so the Admin sidebar stays steady
+  const routeKey = location.pathname.startsWith('/admin') ? '/admin' : location.pathname;
+
+  return (
+    <AnimatePresence mode="wait">
+      <Routes location={location} key={routeKey}>
+        <Route
+          path="/"
+          element={
+            <PageTransition>
+              <LandingPage />
+            </PageTransition>
+          }
+        />
+        <Route
+          path="/login"
+          element={
+            <PageTransition>
+              <AuthLogin />
+            </PageTransition>
+          }
+        />
+        <Route
+          path="/daftar"
+          element={
+            <PageTransition>
+              <AuthRegister />
+            </PageTransition>
+          }
+        />
+        <Route path="/admin/login" element={<Navigate to="/login" replace />} />
+
+        {/* Student Portal */}
+        <Route
+          path="/siswa"
+          element={
+            <ProtectedStudentRoute>
+              <PageTransition>
+                <StudentPortal />
+              </PageTransition>
+            </ProtectedStudentRoute>
+          }
+        />
+
+        {/* Admin CMS Panel */}
+        <Route
+          path="/admin"
+          element={
+            <ProtectedAdminRoute>
+              <PageTransition>
+                <AdminLayout />
+              </PageTransition>
+            </ProtectedAdminRoute>
+          }
+        >
+          <Route index element={<AdminDashboard />} />
+          <Route path="siswa" element={<AdminStudents />} />
+          <Route path="tema" element={<AdminTheme />} />
+          <Route path="hero" element={<AdminHeroButtons />} />
+          <Route path="profil" element={<AdminProfileVisiMisi />} />
+          <Route path="fitur" element={<AdminFeatures />} />
+          <Route path="galeri" element={<AdminGallery />} />
+          <Route path="kontak" element={<AdminContact />} />
+          <Route path="pesan" element={<AdminMessages />} />
+          <Route path="akun" element={<AdminAccount />} />
+        </Route>
+
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </AnimatePresence>
+  );
+}
+
 export function App() {
   return (
     <SiteProvider>
       <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<LandingPage />} />
-          <Route path="/login" element={<AuthLogin />} />
-          <Route path="/daftar" element={<AuthRegister />} />
-          <Route path="/admin/login" element={<Navigate to="/login" replace />} />
-
-          {/* Student Portal */}
-          <Route
-            path="/siswa"
-            element={
-              <ProtectedStudentRoute>
-                <StudentPortal />
-              </ProtectedStudentRoute>
-            }
-          />
-
-          {/* Admin CMS Panel */}
-          <Route
-            path="/admin"
-            element={
-              <ProtectedAdminRoute>
-                <AdminLayout />
-              </ProtectedAdminRoute>
-            }
-          >
-            <Route index element={<AdminDashboard />} />
-            <Route path="siswa" element={<AdminStudents />} />
-            <Route path="tema" element={<AdminTheme />} />
-            <Route path="hero" element={<AdminHeroButtons />} />
-            <Route path="profil" element={<AdminProfileVisiMisi />} />
-            <Route path="fitur" element={<AdminFeatures />} />
-            <Route path="galeri" element={<AdminGallery />} />
-            <Route path="kontak" element={<AdminContact />} />
-            <Route path="pesan" element={<AdminMessages />} />
-            <Route path="akun" element={<AdminAccount />} />
-          </Route>
-
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
+        <AnimatedRoutes />
       </BrowserRouter>
     </SiteProvider>
   );
